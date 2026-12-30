@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "extensions": [
+    "scene", "prefab", "asset", "anim", "mat", "mtl", "pmtl", "animgraph", "animgraph-variant",
+    "anim-mask", "render-texture", "physics-material", "physic-material", "terrain", "spriteatlas"
+  ],
+  "metadataId": "uuid",
+  "subAssets": "subMetas",
+  "scriptField": "__type__",
+  "assetField": "__uuid__",
+  "usageCommand": "cocos.find-usages",
+  "singleUsage": "1 Cocos asset reference",
+  "multipleUsages": "{count} Cocos asset references"
+}

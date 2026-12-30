@@ -1,0 +1,13 @@
+{
+  "settings_command": "cocos.settings",
+  "icon_set": "creator-files",
+  "secondary_icon_extensions": [
+    "ts"
+  ],
+  "picker_page_size": 250,
+  "labels": {
+    "asset_required": "Select a project asset under the configured asset root.",
+    "no_usages": "No serialized references in the current index.",
+    "usage_picker": "Cocos asset references"
+  }
+}

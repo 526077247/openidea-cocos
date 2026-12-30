@@ -1,0 +1,6 @@
+id = "cocos-effect"
+name = "Cocos Effect"
+extensions = ["effect"]
+line-comment = "//"
+block-comment = ["/*", "*/"]
+indent = { tab-size = 2, insert-spaces = true }

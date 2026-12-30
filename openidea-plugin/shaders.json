@@ -1,0 +1,33 @@
+{
+  "chunkExtensions": ["chunk"],
+  "includeRoots": ["chunks/", "assets/"],
+  "includePrefixes": ["#include", "#include_once"],
+  "programFields": ["vert", "frag"],
+  "maxIncludeFiles": 64,
+  "maxSignatures": 32,
+  "effectKeys": ["techniques", "passes", "vert", "frag", "properties", "value", "target", "editor", "defines", "rasterizerState", "depthStencilState", "blendState", "phase", "priority", "switch", "embeddedMacros"],
+  "keywords": ["uniform", "varying", "attribute", "const", "in", "out", "inout", "layout", "return", "if", "else", "for", "while", "do", "break", "continue", "discard", "struct", "precision", "highp", "lowp", "mediump", "flat", "smooth", "define-meta", "rate", "pass", "phase"],
+  "types": ["void", "bool", "float", "int", "uint", "double", "vec2", "vec3", "vec4", "ivec2", "ivec3", "ivec4", "bvec2", "bvec3", "bvec4", "uvec2", "uvec3", "uvec4", "mat2", "mat3", "mat4", "sampler2D", "samplerCube", "sampler2DArray"],
+  "builtins": [
+    "vec4 texture(sampler2D sampler, vec2 uv)",
+    "vec4 texture2D(sampler2D sampler, vec2 uv)",
+    "vec4 texture(samplerCube sampler, vec3 direction)",
+    "genType mix(genType x, genType y, float a)",
+    "genType clamp(genType x, genType minVal, genType maxVal)",
+    "genType normalize(genType v)",
+    "float dot(genType x, genType y)",
+    "vec3 cross(vec3 x, vec3 y)",
+    "float length(genType v)",
+    "genType smoothstep(float edge0, float edge1, genType x)",
+    "genType step(float edge, genType x)",
+    "genType max(genType x, genType y)",
+    "genType min(genType x, genType y)",
+    "genType pow(genType x, genType y)",
+    "genType fract(genType x)",
+    "genType sin(genType x)",
+    "genType cos(genType x)",
+    "genType abs(genType x)",
+    "genType reflect(genType incident, genType normal)"
+  ],
+  "maxCompletions": 128
+}

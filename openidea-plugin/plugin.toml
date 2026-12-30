@@ -1,0 +1,120 @@
+id = "cocos.creator"
+name = "Cocos Creator Tools"
+version = "0.2.0"
+description = "Code completion and navigation for Cocos Creator 3.8+ scripts, shader support and serialized asset references."
+license = "MIT"
+categories = ["frameworks", "languages", "tools"]
+engines.openidea = "^1.26"
+wasm = "dist/plugin.wasm"
+activation = [
+  "on-startup-finished", "on-language:typescript", "on-language:javascript",
+  "on-language:cocos-effect", "on-language:cocos-program",
+  "on-event:file-opened", "on-event:editor-focused",
+  "on-event:project-tree-expanded", "on-event:files-changed",
+  "on-event:settings-changed", "on-event:project-closed"
+]
+
+[capabilities]
+required = ["project.read", "events"]
+
+[capabilities.reasons]
+"project.read" = "Read scripts, shaders, asset metadata and project manifests for completion and navigation."
+events = "Keep the local index up to date as project files and settings change."
+
+[contributes.settings]
+title = "Cocos Creator Tools"
+schema = "settings.schema.json"
+
+[[contributes.languages]]
+path = "languages/cocos-effect.toml"
+
+[[contributes.languages]]
+path = "languages/cocos-program.toml"
+
+[[contributes.providers]]
+languages = ["typescript", "javascript"]
+kinds = ["completion", "definition", "code-lenses"]
+
+# The stock host assigns Unity YAML by extension, even to a Creator JSON file.
+# The provider rechecks the actual project before reading a serialized reference.
+[[contributes.providers]]
+languages = ["json", "unity-yaml", "plaintext"]
+kinds = ["definition"]
+
+[[contributes.providers]]
+languages = ["cocos-effect", "cocos-program"]
+kinds = ["completion", "definition", "hover", "signature-help", "document-symbols", "diagnostics", "injections", "semantic-tokens"]
+
+# The host reads one indexer declaration and permits only alphanumeric suffixes.
+# The background inventory also indexes binary paths and hyphenated suffixes.
+[[contributes.documentIndexers]]
+extensions = [
+  "ts", "js", "effect", "chunk", "scene", "prefab", "mat", "mtl", "asset", "json",
+  "anim", "meta", "pmtl", "animgraph", "terrain", "spriteatlas",
+  "plist", "atlas", "txt", "png", "jpg", "jpeg", "webp", "bmp",
+  "ttf", "fnt", "mp3", "ogg", "wav", "gltf", "glb", "fbx"
+]
+
+[[contributes.markerIcons]]
+id = "cocos.serialized"
+icon = "icons/prefab.svg"
+markers = ["cocos:uuid:"]
+tooltip = "Open the referenced Cocos asset"
+
+[[contributes.commands]]
+id = "cocos.find-usages"
+title = "Cocos Creator: Find Serialized References"
+category = "Cocos Creator"
+when = "!unity.project && !workspaceContains:ProjectSettings/ProjectVersion.txt && !workspaceContains:ProjectSettings/ProjectSettings.asset && !(workspaceContains:ProjectSettings && workspaceContains:Packages/manifest.json) && (cocos.project || (!cocos.nativeSupport && workspaceContains:assets && (workspaceContains:package.json || workspaceContains:tsconfig.json)))"
+
+[[contributes.commands]]
+id = "cocos.reindex"
+title = "Cocos Creator: Rebuild Project Index"
+category = "Cocos Creator"
+when = "!unity.project && !workspaceContains:ProjectSettings/ProjectVersion.txt && !workspaceContains:ProjectSettings/ProjectSettings.asset && !(workspaceContains:ProjectSettings && workspaceContains:Packages/manifest.json) && (cocos.project || (!cocos.nativeSupport && workspaceContains:assets && (workspaceContains:package.json || workspaceContains:tsconfig.json)))"
+
+[[contributes.commands]]
+id = "cocos.settings"
+title = "Cocos Creator: Plugin Settings…"
+category = "Cocos Creator"
+when = "!unity.project && !workspaceContains:ProjectSettings/ProjectVersion.txt && !workspaceContains:ProjectSettings/ProjectSettings.asset && !(workspaceContains:ProjectSettings && workspaceContains:Packages/manifest.json) && (cocos.project || (!cocos.nativeSupport && workspaceContains:assets && (workspaceContains:package.json || workspaceContains:tsconfig.json)))"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "cocos.find-usages"
+when = "!unity.project && !workspaceContains:ProjectSettings/ProjectVersion.txt && !workspaceContains:ProjectSettings/ProjectSettings.asset && !(workspaceContains:ProjectSettings && workspaceContains:Packages/manifest.json) && (cocos.project || (!cocos.nativeSupport && workspaceContains:assets && (workspaceContains:package.json || workspaceContains:tsconfig.json)))"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "cocos.find-usages"
+when = "!unity.project && !workspaceContains:ProjectSettings/ProjectVersion.txt && !workspaceContains:ProjectSettings/ProjectSettings.asset && !(workspaceContains:ProjectSettings && workspaceContains:Packages/manifest.json) && (cocos.project || (!cocos.nativeSupport && workspaceContains:assets && (workspaceContains:package.json || workspaceContains:tsconfig.json)))"
+
+# Icons are assigned by exact path only after project detection.
+# Global extension patterns would also replace Unity prefab and material icons.
+[[contributes.fileIcons]]
+id = "cocos.scene"
+icon = "icons/scene.svg"
+
+[[contributes.fileIcons]]
+id = "cocos.prefab"
+icon = "icons/prefab.svg"
+
+[[contributes.fileIcons]]
+id = "cocos.mat"
+icon = "icons/mat.svg"
+
+[[contributes.fileIcons]]
+id = "cocos.asset"
+icon = "icons/asset.svg"
+
+[[contributes.fileIcons]]
+id = "cocos.effect"
+icon = "icons/effect.svg"
+
+[[contributes.fileIcons]]
+id = "cocos.chunk"
+icon = "icons/chunk.svg"
+
+[[contributes.fileIcons]]
+id = "cocos.ts"
+icon = "icons/ts.svg"

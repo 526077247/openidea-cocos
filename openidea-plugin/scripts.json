@@ -1,0 +1,39 @@
+{
+  "resourceDirectories": ["resources"],
+  "inferBundleDirectories": false,
+  "componentBase": "Component",
+  "componentCalls": ["getComponent", "getComponentInChildren"],
+  "resourceCalls": ["resources.load"],
+  "assetCalls": ["assetManager.loadAny"],
+  "bundleCalls": ["assetManager.loadBundle"],
+  "classDecorator": "ccclass",
+  "fieldDecorator": "property",
+  "lifecycleMethods": [
+    { "name": "onLoad", "detail": "Initialize the component before the first start callback." },
+    { "name": "onEnable", "detail": "Subscribe to events when this component becomes active." },
+    { "name": "start", "detail": "Run once before the first frame update." },
+    { "name": "update", "deltaTime": true, "detail": "Update once per frame with the elapsed time in seconds." },
+    { "name": "lateUpdate", "deltaTime": true, "detail": "Run after the frame's update callbacks." },
+    { "name": "onDisable", "detail": "Unsubscribe from events when this component becomes inactive." },
+    { "name": "onDestroy", "detail": "Release resources before the component is destroyed." }
+  ],
+  "templates": {
+    "ts": {
+      "method": "{name}({parameters}): void {\n\t$0\n}",
+      "deltaTime": "dt: number",
+      "fields": [
+        { "label": "{name} (number)", "body": "{name}\n${1:speed}: number = ${2:0};$0" },
+        { "label": "{name} (reference)", "body": "{name}(${1:Node})\n${2:target}: $1 | null = null;$0" }
+      ]
+    },
+    "js": {
+      "method": "{name}({parameters}) {\n\t$0\n}",
+      "deltaTime": "dt",
+      "fields": [
+        { "label": "{name} (number)", "body": "{name}\n${1:speed} = ${2:0};$0" },
+        { "label": "{name} (reference)", "body": "{name}(${1:Node})\n${2:target} = null;$0" }
+      ]
+    }
+  },
+  "completionLimit": 100
+}

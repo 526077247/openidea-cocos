@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# Preserve the exact manifest and asset bytes used in signed packages.
+openidea-plugin/Cargo.toml -text whitespace=cr-at-eol
+openidea-plugin/plugin.toml -text whitespace=cr-at-eol
+openidea-plugin/settings.schema.json -text whitespace=cr-at-eol
+openidea-plugin/icons/*.svg -text whitespace=cr-at-eol
+openidea-plugin/languages/*.toml -text whitespace=cr-at-eol
+LICENSE -text whitespace=cr-at-eol
+LICENSE.txt -text whitespace=cr-at-eol
+NOTICE.md -text whitespace=cr-at-eol

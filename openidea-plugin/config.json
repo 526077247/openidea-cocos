@@ -1,0 +1,37 @@
+{
+  "asset_roots": ["assets"],
+  "ignored_dirs": ["library", "temp", "local", "build", "profiles", "node_modules", ".git"],
+  "project_markers": ["package.json", "tsconfig.json"],
+  "minimum_version": "3.8.0",
+  "unity_markers": ["ProjectSettings/ProjectVersion.txt", "ProjectSettings/ProjectSettings.asset"],
+  "unity_settings_dir": "ProjectSettings",
+  "unity_manifest": "Packages/manifest.json",
+  "package_file": "package.json",
+  "file_icons": {
+    "scene": "cocos.scene", "prefab": "cocos.prefab", "mat": "cocos.mat", "mtl": "cocos.mat",
+    "asset": "cocos.asset", "effect": "cocos.effect", "chunk": "cocos.chunk", "ts": "cocos.ts"
+  },
+  "index_timer": "index",
+  "index_scheduled": "Cocos Creator project indexing scheduled.",
+  "project_required": "Open a Cocos Creator project first.",
+  "plugin_id": "cocos.creator",
+  "settings_file": ".openidea/settings.toml",
+  "index_backoff_ms": 2000,
+  "index_retries": 2,
+  "metadata_suffix": ".meta",
+  "partition_extensions": [
+    "ts", "js", "effect", "chunk", "scene", "prefab", "anim", "mat", "mtl", "asset", "meta", "json",
+    "pmtl", "animgraph", "animgraph-variant", "anim-mask", "render-texture", "physics-material",
+    "physic-material", "terrain", "spriteatlas", "png", "jpeg", "jpg", "webp", "bmp", "ttf", "fnt",
+    "atlas", "plist", "mp3", "ogg", "wav", "mp4", "gltf", "glb", "fbx", "txt"
+  ],
+  "script_extensions": ["ts", "js"],
+  "shader_extensions": ["effect", "chunk"],
+  "shader_languages": ["cocos-effect", "cocos-program"],
+  "engine_setting": "cocos.enginePath",
+  "engine_subdirectories": ["editor/assets/chunks", "editor/assets/effects", "chunks", "effects"],
+  "reindex_command": "cocos.reindex",
+  "index_delay_ms": 300,
+  "batch_size": 96,
+  "file_limit": 10000
+}

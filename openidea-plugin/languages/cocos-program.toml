@@ -1,0 +1,6 @@
+id = "cocos-program"
+name = "Cocos Program"
+extensions = ["chunk"]
+line-comment = "//"
+block-comment = ["/*", "*/"]
+indent = { tab-size = 4, insert-spaces = true }

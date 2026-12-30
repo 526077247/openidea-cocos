@@ -1,0 +1,10 @@
+{
+  "properties": {
+    "cocos.enginePath": {
+      "type": "string",
+      "title": "Engine shader root",
+      "description": "Project-relative path to the engine shader sources. Rebuild the project index after changing this setting.",
+      "default": ""
+    }
+  }
+}
